@@ -9,6 +9,8 @@ export type SavedLeadSummary = {
   authorName: string;
   location: string | null;
   industry: string | null;
+  /** First time the lead was included in an export to Studio Fi, or null. */
+  exportedAt: string | null;
 };
 
 export type LeadSearchSummary = {

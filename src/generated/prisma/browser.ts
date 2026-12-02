@@ -93,6 +93,11 @@ export type LeadSearch = Prisma.LeadSearchModel
  */
 export type SavedLead = Prisma.SavedLeadModel
 /**
+ * Model LeadExport
+ * One transfer of saved leads to Studio Fi: by email, as a download, or marked by hand.
+ */
+export type LeadExport = Prisma.LeadExportModel
+/**
  * Model WebsiteAudit
  * 
  */

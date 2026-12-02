@@ -32,6 +32,8 @@ export type SavedLeadMinAggregateOutputType = {
   location: string | null
   industry: string | null
   createdAt: Date | null
+  exportedAt: Date | null
+  exportId: string | null
 }
 
 export type SavedLeadMaxAggregateOutputType = {
@@ -42,6 +44,8 @@ export type SavedLeadMaxAggregateOutputType = {
   location: string | null
   industry: string | null
   createdAt: Date | null
+  exportedAt: Date | null
+  exportId: string | null
 }
 
 export type SavedLeadCountAggregateOutputType = {
@@ -52,6 +56,8 @@ export type SavedLeadCountAggregateOutputType = {
   location: number
   industry: number
   createdAt: number
+  exportedAt: number
+  exportId: number
   _all: number
 }
 
@@ -64,6 +70,8 @@ export type SavedLeadMinAggregateInputType = {
   location?: true
   industry?: true
   createdAt?: true
+  exportedAt?: true
+  exportId?: true
 }
 
 export type SavedLeadMaxAggregateInputType = {
@@ -74,6 +82,8 @@ export type SavedLeadMaxAggregateInputType = {
   location?: true
   industry?: true
   createdAt?: true
+  exportedAt?: true
+  exportId?: true
 }
 
 export type SavedLeadCountAggregateInputType = {
@@ -84,6 +94,8 @@ export type SavedLeadCountAggregateInputType = {
   location?: true
   industry?: true
   createdAt?: true
+  exportedAt?: true
+  exportId?: true
   _all?: true
 }
 
@@ -167,6 +179,8 @@ export type SavedLeadGroupByOutputType = {
   location: string | null
   industry: string | null
   createdAt: Date
+  exportedAt: Date | null
+  exportId: string | null
   _count: SavedLeadCountAggregateOutputType | null
   _min: SavedLeadMinAggregateOutputType | null
   _max: SavedLeadMaxAggregateOutputType | null
@@ -198,8 +212,11 @@ export type SavedLeadWhereInput = {
   location?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   industry?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SavedLead"> | Date | string
+  exportedAt?: Prisma.DateTimeNullableFilter<"SavedLead"> | Date | string | null
+  exportId?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   sourceSearch?: Prisma.XOR<Prisma.LeadSearchNullableScalarRelationFilter, Prisma.LeadSearchWhereInput> | null
+  export?: Prisma.XOR<Prisma.LeadExportNullableScalarRelationFilter, Prisma.LeadExportWhereInput> | null
 }
 
 export type SavedLeadOrderByWithRelationInput = {
@@ -210,8 +227,11 @@ export type SavedLeadOrderByWithRelationInput = {
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   industry?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  exportedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  exportId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   sourceSearch?: Prisma.LeadSearchOrderByWithRelationInput
+  export?: Prisma.LeadExportOrderByWithRelationInput
 }
 
 export type SavedLeadWhereUniqueInput = Prisma.AtLeast<{
@@ -226,8 +246,11 @@ export type SavedLeadWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   industry?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SavedLead"> | Date | string
+  exportedAt?: Prisma.DateTimeNullableFilter<"SavedLead"> | Date | string | null
+  exportId?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   sourceSearch?: Prisma.XOR<Prisma.LeadSearchNullableScalarRelationFilter, Prisma.LeadSearchWhereInput> | null
+  export?: Prisma.XOR<Prisma.LeadExportNullableScalarRelationFilter, Prisma.LeadExportWhereInput> | null
 }, "id" | "userId_placeId">
 
 export type SavedLeadOrderByWithAggregationInput = {
@@ -238,6 +261,8 @@ export type SavedLeadOrderByWithAggregationInput = {
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   industry?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  exportedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  exportId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SavedLeadCountOrderByAggregateInput
   _max?: Prisma.SavedLeadMaxOrderByAggregateInput
   _min?: Prisma.SavedLeadMinOrderByAggregateInput
@@ -254,6 +279,8 @@ export type SavedLeadScalarWhereWithAggregatesInput = {
   location?: Prisma.StringNullableWithAggregatesFilter<"SavedLead"> | string | null
   industry?: Prisma.StringNullableWithAggregatesFilter<"SavedLead"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SavedLead"> | Date | string
+  exportedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SavedLead"> | Date | string | null
+  exportId?: Prisma.StringNullableWithAggregatesFilter<"SavedLead"> | string | null
 }
 
 export type SavedLeadCreateInput = {
@@ -262,8 +289,10 @@ export type SavedLeadCreateInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSavedLeadsInput
   sourceSearch?: Prisma.LeadSearchCreateNestedOneWithoutSavedLeadsInput
+  export?: Prisma.LeadExportCreateNestedOneWithoutLeadsInput
 }
 
 export type SavedLeadUncheckedCreateInput = {
@@ -274,6 +303,8 @@ export type SavedLeadUncheckedCreateInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
+  exportId?: string | null
 }
 
 export type SavedLeadUpdateInput = {
@@ -282,8 +313,10 @@ export type SavedLeadUpdateInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSavedLeadsNestedInput
   sourceSearch?: Prisma.LeadSearchUpdateOneWithoutSavedLeadsNestedInput
+  export?: Prisma.LeadExportUpdateOneWithoutLeadsNestedInput
 }
 
 export type SavedLeadUncheckedUpdateInput = {
@@ -294,6 +327,8 @@ export type SavedLeadUncheckedUpdateInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SavedLeadCreateManyInput = {
@@ -304,6 +339,8 @@ export type SavedLeadCreateManyInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
+  exportId?: string | null
 }
 
 export type SavedLeadUpdateManyMutationInput = {
@@ -312,6 +349,7 @@ export type SavedLeadUpdateManyMutationInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SavedLeadUncheckedUpdateManyInput = {
@@ -322,6 +360,8 @@ export type SavedLeadUncheckedUpdateManyInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SavedLeadListRelationFilter = {
@@ -347,6 +387,8 @@ export type SavedLeadCountOrderByAggregateInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  exportedAt?: Prisma.SortOrder
+  exportId?: Prisma.SortOrder
 }
 
 export type SavedLeadMaxOrderByAggregateInput = {
@@ -357,6 +399,8 @@ export type SavedLeadMaxOrderByAggregateInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  exportedAt?: Prisma.SortOrder
+  exportId?: Prisma.SortOrder
 }
 
 export type SavedLeadMinOrderByAggregateInput = {
@@ -367,6 +411,8 @@ export type SavedLeadMinOrderByAggregateInput = {
   location?: Prisma.SortOrder
   industry?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  exportedAt?: Prisma.SortOrder
+  exportId?: Prisma.SortOrder
 }
 
 export type SavedLeadCreateNestedManyWithoutUserInput = {
@@ -453,13 +499,57 @@ export type SavedLeadUncheckedUpdateManyWithoutSourceSearchNestedInput = {
   deleteMany?: Prisma.SavedLeadScalarWhereInput | Prisma.SavedLeadScalarWhereInput[]
 }
 
+export type SavedLeadCreateNestedManyWithoutExportInput = {
+  create?: Prisma.XOR<Prisma.SavedLeadCreateWithoutExportInput, Prisma.SavedLeadUncheckedCreateWithoutExportInput> | Prisma.SavedLeadCreateWithoutExportInput[] | Prisma.SavedLeadUncheckedCreateWithoutExportInput[]
+  connectOrCreate?: Prisma.SavedLeadCreateOrConnectWithoutExportInput | Prisma.SavedLeadCreateOrConnectWithoutExportInput[]
+  createMany?: Prisma.SavedLeadCreateManyExportInputEnvelope
+  connect?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+}
+
+export type SavedLeadUncheckedCreateNestedManyWithoutExportInput = {
+  create?: Prisma.XOR<Prisma.SavedLeadCreateWithoutExportInput, Prisma.SavedLeadUncheckedCreateWithoutExportInput> | Prisma.SavedLeadCreateWithoutExportInput[] | Prisma.SavedLeadUncheckedCreateWithoutExportInput[]
+  connectOrCreate?: Prisma.SavedLeadCreateOrConnectWithoutExportInput | Prisma.SavedLeadCreateOrConnectWithoutExportInput[]
+  createMany?: Prisma.SavedLeadCreateManyExportInputEnvelope
+  connect?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+}
+
+export type SavedLeadUpdateManyWithoutExportNestedInput = {
+  create?: Prisma.XOR<Prisma.SavedLeadCreateWithoutExportInput, Prisma.SavedLeadUncheckedCreateWithoutExportInput> | Prisma.SavedLeadCreateWithoutExportInput[] | Prisma.SavedLeadUncheckedCreateWithoutExportInput[]
+  connectOrCreate?: Prisma.SavedLeadCreateOrConnectWithoutExportInput | Prisma.SavedLeadCreateOrConnectWithoutExportInput[]
+  upsert?: Prisma.SavedLeadUpsertWithWhereUniqueWithoutExportInput | Prisma.SavedLeadUpsertWithWhereUniqueWithoutExportInput[]
+  createMany?: Prisma.SavedLeadCreateManyExportInputEnvelope
+  set?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  disconnect?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  delete?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  connect?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  update?: Prisma.SavedLeadUpdateWithWhereUniqueWithoutExportInput | Prisma.SavedLeadUpdateWithWhereUniqueWithoutExportInput[]
+  updateMany?: Prisma.SavedLeadUpdateManyWithWhereWithoutExportInput | Prisma.SavedLeadUpdateManyWithWhereWithoutExportInput[]
+  deleteMany?: Prisma.SavedLeadScalarWhereInput | Prisma.SavedLeadScalarWhereInput[]
+}
+
+export type SavedLeadUncheckedUpdateManyWithoutExportNestedInput = {
+  create?: Prisma.XOR<Prisma.SavedLeadCreateWithoutExportInput, Prisma.SavedLeadUncheckedCreateWithoutExportInput> | Prisma.SavedLeadCreateWithoutExportInput[] | Prisma.SavedLeadUncheckedCreateWithoutExportInput[]
+  connectOrCreate?: Prisma.SavedLeadCreateOrConnectWithoutExportInput | Prisma.SavedLeadCreateOrConnectWithoutExportInput[]
+  upsert?: Prisma.SavedLeadUpsertWithWhereUniqueWithoutExportInput | Prisma.SavedLeadUpsertWithWhereUniqueWithoutExportInput[]
+  createMany?: Prisma.SavedLeadCreateManyExportInputEnvelope
+  set?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  disconnect?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  delete?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  connect?: Prisma.SavedLeadWhereUniqueInput | Prisma.SavedLeadWhereUniqueInput[]
+  update?: Prisma.SavedLeadUpdateWithWhereUniqueWithoutExportInput | Prisma.SavedLeadUpdateWithWhereUniqueWithoutExportInput[]
+  updateMany?: Prisma.SavedLeadUpdateManyWithWhereWithoutExportInput | Prisma.SavedLeadUpdateManyWithWhereWithoutExportInput[]
+  deleteMany?: Prisma.SavedLeadScalarWhereInput | Prisma.SavedLeadScalarWhereInput[]
+}
+
 export type SavedLeadCreateWithoutUserInput = {
   id?: string
   placeId: string
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
   sourceSearch?: Prisma.LeadSearchCreateNestedOneWithoutSavedLeadsInput
+  export?: Prisma.LeadExportCreateNestedOneWithoutLeadsInput
 }
 
 export type SavedLeadUncheckedCreateWithoutUserInput = {
@@ -469,6 +559,8 @@ export type SavedLeadUncheckedCreateWithoutUserInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
+  exportId?: string | null
 }
 
 export type SavedLeadCreateOrConnectWithoutUserInput = {
@@ -508,6 +600,8 @@ export type SavedLeadScalarWhereInput = {
   location?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   industry?: Prisma.StringNullableFilter<"SavedLead"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SavedLead"> | Date | string
+  exportedAt?: Prisma.DateTimeNullableFilter<"SavedLead"> | Date | string | null
+  exportId?: Prisma.StringNullableFilter<"SavedLead"> | string | null
 }
 
 export type SavedLeadCreateWithoutSourceSearchInput = {
@@ -516,7 +610,9 @@ export type SavedLeadCreateWithoutSourceSearchInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSavedLeadsInput
+  export?: Prisma.LeadExportCreateNestedOneWithoutLeadsInput
 }
 
 export type SavedLeadUncheckedCreateWithoutSourceSearchInput = {
@@ -526,6 +622,8 @@ export type SavedLeadUncheckedCreateWithoutSourceSearchInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
+  exportId?: string | null
 }
 
 export type SavedLeadCreateOrConnectWithoutSourceSearchInput = {
@@ -554,6 +652,54 @@ export type SavedLeadUpdateManyWithWhereWithoutSourceSearchInput = {
   data: Prisma.XOR<Prisma.SavedLeadUpdateManyMutationInput, Prisma.SavedLeadUncheckedUpdateManyWithoutSourceSearchInput>
 }
 
+export type SavedLeadCreateWithoutExportInput = {
+  id?: string
+  placeId: string
+  location?: string | null
+  industry?: string | null
+  createdAt?: Date | string
+  exportedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutSavedLeadsInput
+  sourceSearch?: Prisma.LeadSearchCreateNestedOneWithoutSavedLeadsInput
+}
+
+export type SavedLeadUncheckedCreateWithoutExportInput = {
+  id?: string
+  userId: string
+  placeId: string
+  sourceSearchId?: string | null
+  location?: string | null
+  industry?: string | null
+  createdAt?: Date | string
+  exportedAt?: Date | string | null
+}
+
+export type SavedLeadCreateOrConnectWithoutExportInput = {
+  where: Prisma.SavedLeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.SavedLeadCreateWithoutExportInput, Prisma.SavedLeadUncheckedCreateWithoutExportInput>
+}
+
+export type SavedLeadCreateManyExportInputEnvelope = {
+  data: Prisma.SavedLeadCreateManyExportInput | Prisma.SavedLeadCreateManyExportInput[]
+  skipDuplicates?: boolean
+}
+
+export type SavedLeadUpsertWithWhereUniqueWithoutExportInput = {
+  where: Prisma.SavedLeadWhereUniqueInput
+  update: Prisma.XOR<Prisma.SavedLeadUpdateWithoutExportInput, Prisma.SavedLeadUncheckedUpdateWithoutExportInput>
+  create: Prisma.XOR<Prisma.SavedLeadCreateWithoutExportInput, Prisma.SavedLeadUncheckedCreateWithoutExportInput>
+}
+
+export type SavedLeadUpdateWithWhereUniqueWithoutExportInput = {
+  where: Prisma.SavedLeadWhereUniqueInput
+  data: Prisma.XOR<Prisma.SavedLeadUpdateWithoutExportInput, Prisma.SavedLeadUncheckedUpdateWithoutExportInput>
+}
+
+export type SavedLeadUpdateManyWithWhereWithoutExportInput = {
+  where: Prisma.SavedLeadScalarWhereInput
+  data: Prisma.XOR<Prisma.SavedLeadUpdateManyMutationInput, Prisma.SavedLeadUncheckedUpdateManyWithoutExportInput>
+}
+
 export type SavedLeadCreateManyUserInput = {
   id?: string
   placeId: string
@@ -561,6 +707,8 @@ export type SavedLeadCreateManyUserInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
+  exportId?: string | null
 }
 
 export type SavedLeadUpdateWithoutUserInput = {
@@ -569,7 +717,9 @@ export type SavedLeadUpdateWithoutUserInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   sourceSearch?: Prisma.LeadSearchUpdateOneWithoutSavedLeadsNestedInput
+  export?: Prisma.LeadExportUpdateOneWithoutLeadsNestedInput
 }
 
 export type SavedLeadUncheckedUpdateWithoutUserInput = {
@@ -579,6 +729,8 @@ export type SavedLeadUncheckedUpdateWithoutUserInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SavedLeadUncheckedUpdateManyWithoutUserInput = {
@@ -588,6 +740,8 @@ export type SavedLeadUncheckedUpdateManyWithoutUserInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SavedLeadCreateManySourceSearchInput = {
@@ -597,6 +751,8 @@ export type SavedLeadCreateManySourceSearchInput = {
   location?: string | null
   industry?: string | null
   createdAt?: Date | string
+  exportedAt?: Date | string | null
+  exportId?: string | null
 }
 
 export type SavedLeadUpdateWithoutSourceSearchInput = {
@@ -605,7 +761,9 @@ export type SavedLeadUpdateWithoutSourceSearchInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSavedLeadsNestedInput
+  export?: Prisma.LeadExportUpdateOneWithoutLeadsNestedInput
 }
 
 export type SavedLeadUncheckedUpdateWithoutSourceSearchInput = {
@@ -615,6 +773,8 @@ export type SavedLeadUncheckedUpdateWithoutSourceSearchInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SavedLeadUncheckedUpdateManyWithoutSourceSearchInput = {
@@ -624,6 +784,52 @@ export type SavedLeadUncheckedUpdateManyWithoutSourceSearchInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  exportId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SavedLeadCreateManyExportInput = {
+  id?: string
+  userId: string
+  placeId: string
+  sourceSearchId?: string | null
+  location?: string | null
+  industry?: string | null
+  createdAt?: Date | string
+  exportedAt?: Date | string | null
+}
+
+export type SavedLeadUpdateWithoutExportInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  placeId?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutSavedLeadsNestedInput
+  sourceSearch?: Prisma.LeadSearchUpdateOneWithoutSavedLeadsNestedInput
+}
+
+export type SavedLeadUncheckedUpdateWithoutExportInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  placeId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceSearchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type SavedLeadUncheckedUpdateManyWithoutExportInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  placeId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceSearchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exportedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -636,8 +842,11 @@ export type SavedLeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   location?: boolean
   industry?: boolean
   createdAt?: boolean
+  exportedAt?: boolean
+  exportId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sourceSearch?: boolean | Prisma.SavedLead$sourceSearchArgs<ExtArgs>
+  export?: boolean | Prisma.SavedLead$exportArgs<ExtArgs>
 }, ExtArgs["result"]["savedLead"]>
 
 export type SavedLeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -648,8 +857,11 @@ export type SavedLeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   location?: boolean
   industry?: boolean
   createdAt?: boolean
+  exportedAt?: boolean
+  exportId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sourceSearch?: boolean | Prisma.SavedLead$sourceSearchArgs<ExtArgs>
+  export?: boolean | Prisma.SavedLead$exportArgs<ExtArgs>
 }, ExtArgs["result"]["savedLead"]>
 
 export type SavedLeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -660,8 +872,11 @@ export type SavedLeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   location?: boolean
   industry?: boolean
   createdAt?: boolean
+  exportedAt?: boolean
+  exportId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sourceSearch?: boolean | Prisma.SavedLead$sourceSearchArgs<ExtArgs>
+  export?: boolean | Prisma.SavedLead$exportArgs<ExtArgs>
 }, ExtArgs["result"]["savedLead"]>
 
 export type SavedLeadSelectScalar = {
@@ -672,20 +887,25 @@ export type SavedLeadSelectScalar = {
   location?: boolean
   industry?: boolean
   createdAt?: boolean
+  exportedAt?: boolean
+  exportId?: boolean
 }
 
-export type SavedLeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "placeId" | "sourceSearchId" | "location" | "industry" | "createdAt", ExtArgs["result"]["savedLead"]>
+export type SavedLeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "placeId" | "sourceSearchId" | "location" | "industry" | "createdAt" | "exportedAt" | "exportId", ExtArgs["result"]["savedLead"]>
 export type SavedLeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sourceSearch?: boolean | Prisma.SavedLead$sourceSearchArgs<ExtArgs>
+  export?: boolean | Prisma.SavedLead$exportArgs<ExtArgs>
 }
 export type SavedLeadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sourceSearch?: boolean | Prisma.SavedLead$sourceSearchArgs<ExtArgs>
+  export?: boolean | Prisma.SavedLead$exportArgs<ExtArgs>
 }
 export type SavedLeadIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   sourceSearch?: boolean | Prisma.SavedLead$sourceSearchArgs<ExtArgs>
+  export?: boolean | Prisma.SavedLead$exportArgs<ExtArgs>
 }
 
 export type $SavedLeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -693,6 +913,7 @@ export type $SavedLeadPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     sourceSearch: Prisma.$LeadSearchPayload<ExtArgs> | null
+    export: Prisma.$LeadExportPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -702,6 +923,11 @@ export type $SavedLeadPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     location: string | null
     industry: string | null
     createdAt: Date
+    /**
+     * Set by the first export that included this lead. Re-exports keep it.
+     */
+    exportedAt: Date | null
+    exportId: string | null
   }, ExtArgs["result"]["savedLead"]>
   composites: {}
 }
@@ -1098,6 +1324,7 @@ export interface Prisma__SavedLeadClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sourceSearch<T extends Prisma.SavedLead$sourceSearchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SavedLead$sourceSearchArgs<ExtArgs>>): Prisma.Prisma__LeadSearchClient<runtime.Types.Result.GetResult<Prisma.$LeadSearchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  export<T extends Prisma.SavedLead$exportArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SavedLead$exportArgs<ExtArgs>>): Prisma.Prisma__LeadExportClient<runtime.Types.Result.GetResult<Prisma.$LeadExportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1134,6 +1361,8 @@ export interface SavedLeadFieldRefs {
   readonly location: Prisma.FieldRef<"SavedLead", 'String'>
   readonly industry: Prisma.FieldRef<"SavedLead", 'String'>
   readonly createdAt: Prisma.FieldRef<"SavedLead", 'DateTime'>
+  readonly exportedAt: Prisma.FieldRef<"SavedLead", 'DateTime'>
+  readonly exportId: Prisma.FieldRef<"SavedLead", 'String'>
 }
     
 
@@ -1551,6 +1780,25 @@ export type SavedLead$sourceSearchArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.LeadSearchInclude<ExtArgs> | null
   where?: Prisma.LeadSearchWhereInput
+}
+
+/**
+ * SavedLead.export
+ */
+export type SavedLead$exportArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeadExport
+   */
+  select?: Prisma.LeadExportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeadExport
+   */
+  omit?: Prisma.LeadExportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadExportInclude<ExtArgs> | null
+  where?: Prisma.LeadExportWhereInput
 }
 
 /**

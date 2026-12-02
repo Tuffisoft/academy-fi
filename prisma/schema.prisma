@@ -195,6 +195,7 @@ model User {
   sessions            Session[]
   leadSearches        LeadSearch[]
   savedLeads          SavedLead[]
+  leadExports         LeadExport[]
   websiteAudits       WebsiteAudit[]
   pdfReportDesign     PdfReportDesign?
   pdfReportTemplates  PdfReportTemplate[]
@@ -250,10 +251,31 @@ model SavedLead {
   location       String?     @db.VarChar(200)
   industry       String?     @db.VarChar(200)
   createdAt      DateTime    @default(now())
+  /// Set by the first export that included this lead. Re-exports keep it.
+  exportedAt     DateTime?
+  exportId       String?
+  export         LeadExport? @relation(fields: [exportId], references: [id], onDelete: SetNull)
 
   @@unique([userId, placeId])
   @@index([userId, createdAt])
   @@index([sourceSearchId])
+  @@index([exportedAt])
+  @@index([exportId])
+}
+
+/// One transfer of saved leads to Studio Fi: by email, as a download, or marked by hand.
+model LeadExport {
+  id        String      @id @default(cuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode      String      @db.VarChar(20)
+  /// Client request id, so a retried export does not create a second record.
+  requestId String      @unique @db.VarChar(64)
+  count     Int
+  createdAt DateTime    @default(now())
+  leads     SavedLead[]
+
+  @@index([userId, createdAt])
 }
 
 model WebsiteAudit {

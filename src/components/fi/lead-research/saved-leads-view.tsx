@@ -1,14 +1,17 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { Download, LoaderCircle, Mail } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { CheckCheck, Download, LoaderCircle, Mail } from "lucide-react";
 import { emailSavedLeadsAction } from "@/lib/actions/lead-export-email.actions";
 import type { LeadExportEmailInput } from "@/lib/lead-research/email-export";
 import { prepareSavedLeadsExport } from "@/lib/lead-research/export-csv";
 import type { PlaceResult } from "@/lib/lead-research/google-places";
 import type { SavedLeadSummary } from "@/lib/lead-research/types";
 import { loadSavedLeadDetailsAction, loadSavedLeadExportDetailsAction } from "@/lib/actions/saved-leads.actions";
+import { markLeadsExportedAction } from "@/lib/actions/lead-export-mark.actions";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,8 +28,17 @@ import { isAreaSearch } from "@/lib/lead-research/search-input";
 import { prepareLeadRows } from "@/lib/lead-research/lead-groups";
 import { LeadGroupHeading } from "./lead-group-heading";
 
-export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings }: { leads: SavedLeadSummary[]; audits: AuditSummary[]; isOwner: boolean; enabled: boolean; emailSettings: { recipient: string | null; configured: boolean } }) {
+type ExportFilter = "all" | "new" | "exported";
+
+export function SavedLeadsView({ leads: allLeads, audits, isOwner, enabled, emailSettings }: { leads: SavedLeadSummary[]; audits: AuditSummary[]; isOwner: boolean; enabled: boolean; emailSettings: { recipient: string | null; configured: boolean } }) {
   const t = useTranslations("leadResearch");
+  const router = useRouter();
+  const format = useFormatter();
+  const [filter, setFilter] = useState<ExportFilter>("all");
+  const newLeads = allLeads.filter(lead => !lead.exportedAt);
+  const exportedCount = allLeads.length - newLeads.length;
+  const leads = filter === "all" ? allLeads : filter === "new" ? newLeads : allLeads.filter(lead => lead.exportedAt);
+  const [marking, setMarking] = useState(false);
   const [page, setPage] = useState(0);
   const [retry, setRetry] = useState(0);
   const [exporting, setExporting] = useState<"download" | "email" | null>(null);
@@ -77,7 +89,10 @@ export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings 
   const loading = rows.length > 0 && snapshot?.key !== requestKey;
   const places = new Map((snapshot?.key === requestKey ? snapshot.places : []).map((place) => [place.id, place]));
   const error = snapshot?.key === requestKey ? snapshot.error : null;
-  async function exportAll(mode: "download" | "email") {
+  // "new" sends only leads that were never exported; "all" sends every saved lead again.
+  // Either way, each lead keeps the date of its first export.
+  async function exportAll(mode: "download" | "email", scope: "new" | "all") {
+    const leads = scope === "new" ? newLeads : allLeads;
     if (!leads.length || exportInFlight.current) return;
     exportInFlight.current = true;
     setExporting(mode);
@@ -107,6 +122,8 @@ export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings 
         emailRequest.current = null;
         setEmailSuccess(response.recipient);
         setExportMissingCount(response.missingCount);
+        if (response.markFailed) setExportError("exportMarkError");
+        router.refresh();
         return;
       }
       const url = URL.createObjectURL(new Blob([result.csv], { type: "text/csv;charset=utf-8" }));
@@ -118,12 +135,29 @@ export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings 
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
       setExportMissingCount(result.missingCount);
+      // A browser cannot report whether the file was kept, so the leads count as exported once the file is created.
+      const marked = await markLeadsExportedAction({ requestId: crypto.randomUUID(), leadIds: leads.map(lead => lead.id), mode: "download" });
+      if (!marked.success) setExportError("exportMarkError");
+      router.refresh();
     } catch { setExportError(mode === "email" ? "csvEmailError" : "csvError"); }
     finally { exportInFlight.current = false; setExporting(null); }
   }
+  // For leads that reached Studio Fi before export tracking existed.
+  async function markNewAsExported() {
+    if (!newLeads.length || marking) return;
+    setMarking(true);
+    setExportError(null);
+    try {
+      const result = await markLeadsExportedAction({ requestId: crypto.randomUUID(), leadIds: newLeads.map(lead => lead.id), mode: "manual" });
+      if (!result.success) setExportError("exportMarkError");
+      router.refresh();
+    } catch { setExportError("exportMarkError"); }
+    finally { setMarking(false); }
+  }
+  const exportedDate = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium", timeZone: "Europe/Berlin" });
   const columns = isOwner ? 10 : 9;
   return <Card className="min-w-0">
-    <CardHeader><CardTitle>{t("savedLeads")}</CardTitle><CardAction><Badge variant="secondary">{t("leadCount", { count: leads.length })}</Badge></CardAction></CardHeader>
+    <CardHeader><CardTitle>{t("savedLeads")}</CardTitle><CardAction><Badge variant="secondary">{t("leadCount", { count: allLeads.length })}</Badge></CardAction></CardHeader>
     <CardContent className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
@@ -131,8 +165,34 @@ export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings 
           <p className="text-xs text-muted-foreground">{emailSettings.configured && emailSettings.recipient ? t("csvEmailRecipient", { email: emailSettings.recipient }) : t("csvEmailNotConfigured")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button disabled={leads.length === 0 || exporting !== null || !emailSettings.configured} aria-busy={exporting === "email"} onClick={() => void exportAll("email")}>{exporting === "email" ? <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Mail aria-hidden="true" />}{t(exporting === "email" ? "csvEmailSending" : "csvTransfer")}</Button>
-          <Button variant="outline" disabled={leads.length === 0 || exporting !== null} aria-busy={exporting === "download"} onClick={() => void exportAll("download")}>{exporting === "download" ? <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Download aria-hidden="true" />}{t(exporting === "download" ? "csvPreparing" : "csvDownload")}</Button>
+          <Button disabled={newLeads.length === 0 || exporting !== null || !emailSettings.configured} aria-busy={exporting === "email"} onClick={() => void exportAll("email", "new")}>{exporting === "email" ? <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Mail aria-hidden="true" />}{exporting === "email" ? t("csvEmailSending") : t("csvTransferNew", { count: newLeads.length })}</Button>
+          <Button variant="outline" disabled={newLeads.length === 0 || exporting !== null} aria-busy={exporting === "download"} onClick={() => void exportAll("download", "new")}>{exporting === "download" ? <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Download aria-hidden="true" />}{exporting === "download" ? t("csvPreparing") : t("csvDownloadNew", { count: newLeads.length })}</Button>
+        </div>
+      </div>
+      {allLeads.length > 0 && newLeads.length === 0 && <p role="status" className="text-sm text-muted-foreground">{t("allLeadsExported")}</p>}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div role="group" aria-label={t("exportFilterLabel")} className="flex flex-wrap gap-1">
+          {([["all", allLeads.length], ["new", newLeads.length], ["exported", exportedCount]] as const).map(([value, count]) => (
+            <Button key={value} size="sm" variant={filter === value ? "secondary" : "ghost"} aria-pressed={filter === value} onClick={() => { setFilter(value); setPage(0); }}>
+              {t(`exportFilter.${value}`, { count })}
+            </Button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" size="sm" disabled={allLeads.length === 0 || exporting !== null} onClick={() => void exportAll("download", "all")}><Download aria-hidden="true" />{t("csvDownloadAll")}</Button>
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="ghost" size="sm" disabled={newLeads.length === 0 || marking || exporting !== null}><CheckCheck aria-hidden="true" />{t("markExported")}</Button>} />
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{t("markExportedTitle")}</AlertDialogTitle>
+                <AlertDialogDescription>{t("markExportedDescription", { count: newLeads.length })}</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                <AlertDialogAction onClick={() => void markNewAsExported()}>{t("markExportedConfirm")}</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
       {exportError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{t(exportError)}</p>}
@@ -151,6 +211,7 @@ export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings 
               <TableRow>
               <TableCell>{loading ? <Skeleton className="h-5 w-32" /> : <>
                 <p title={place?.name} className="wrap-anywhere font-medium">{place?.name ?? t("savedLeadUnavailable")}</p>
+                <Badge variant={lead.exportedAt ? "outline" : "secondary"} className="mt-1">{lead.exportedAt ? t("exportedOn", { date: exportedDate(lead.exportedAt) }) : t("notExported")}</Badge>
                 {place?.attributions.map((a, index) => <p key={index} className="text-xs text-muted-foreground">{a.uri ? <a href={a.uri} className="underline" target="_blank" rel="noopener noreferrer">{a.name}</a> : a.name}</p>)}
               </>}</TableCell>
               <TableCell>{loading ? <Skeleton className="h-5 w-24" /> : place?.category ?? (lead.industry && !isAreaSearch(lead.industry) ? lead.industry : t("notProvided"))}</TableCell>
@@ -164,7 +225,7 @@ export function SavedLeadsView({ leads, audits, isOwner, enabled, emailSettings 
               <TableCell>{loading ? <Skeleton className="h-8 w-8" /> : place ? <LeadDetailsDialog compactTrigger place={place} audit={audit} context={lead.location && lead.industry ? { location: lead.location, industry: lead.industry } : undefined} /> : t("notProvided")}</TableCell>
             </TableRow></Fragment>;
           })}
-          {rows.length === 0 && <TableRow><TableCell colSpan={columns} className="h-40 whitespace-normal text-center text-muted-foreground">{t("noSavedLeads")}</TableCell></TableRow>}
+          {rows.length === 0 && <TableRow><TableCell colSpan={columns} className="h-40 whitespace-normal text-center text-muted-foreground">{allLeads.length === 0 ? t("noSavedLeads") : t(`exportFilterEmpty.${filter}`)}</TableCell></TableRow>}
         </TableBody>
       </LeadListTable>
       {rows.length > 0 && <div className="flex flex-wrap items-center justify-between gap-3">
