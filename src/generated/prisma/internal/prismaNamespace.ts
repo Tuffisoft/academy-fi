@@ -412,6 +412,7 @@ export const ModelName = {
   User: 'User',
   LeadSearch: 'LeadSearch',
   SavedLead: 'SavedLead',
+  LeadExport: 'LeadExport',
   WebsiteAudit: 'WebsiteAudit',
   PdfReportDesign: 'PdfReportDesign',
   PdfReportTemplate: 'PdfReportTemplate',
@@ -441,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "weeklyAssignment" | "assignmentChecklistItem" | "taskStage" | "reflection" | "mentorFeedback" | "discussionNote" | "department" | "departmentResource" | "idea" | "ideaNote" | "dailyPlan" | "dailyPlanStage" | "user" | "leadSearch" | "savedLead" | "websiteAudit" | "pdfReportDesign" | "pdfReportTemplate" | "session" | "account" | "verification" | "directConversation" | "chatMembership" | "chatMessage" | "friendship" | "chatEncryptionKey" | "groupConversation" | "groupMembership" | "groupMessage"
+    modelProps: "weeklyAssignment" | "assignmentChecklistItem" | "taskStage" | "reflection" | "mentorFeedback" | "discussionNote" | "department" | "departmentResource" | "idea" | "ideaNote" | "dailyPlan" | "dailyPlanStage" | "user" | "leadSearch" | "savedLead" | "leadExport" | "websiteAudit" | "pdfReportDesign" | "pdfReportTemplate" | "session" | "account" | "verification" | "directConversation" | "chatMembership" | "chatMessage" | "friendship" | "chatEncryptionKey" | "groupConversation" | "groupMembership" | "groupMessage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1552,6 +1553,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SavedLeadCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SavedLeadCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeadExport: {
+      payload: Prisma.$LeadExportPayload<ExtArgs>
+      fields: Prisma.LeadExportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeadExportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeadExportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>
+        }
+        findFirst: {
+          args: Prisma.LeadExportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeadExportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>
+        }
+        findMany: {
+          args: Prisma.LeadExportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>[]
+        }
+        create: {
+          args: Prisma.LeadExportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>
+        }
+        createMany: {
+          args: Prisma.LeadExportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeadExportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>[]
+        }
+        delete: {
+          args: Prisma.LeadExportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>
+        }
+        update: {
+          args: Prisma.LeadExportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeadExportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeadExportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeadExportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeadExportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadExportPayload>
+        }
+        aggregate: {
+          args: Prisma.LeadExportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeadExport>
+        }
+        groupBy: {
+          args: Prisma.LeadExportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadExportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeadExportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadExportCountAggregateOutputType> | number
         }
       }
     }
@@ -2841,10 +2916,24 @@ export const SavedLeadScalarFieldEnum = {
   sourceSearchId: 'sourceSearchId',
   location: 'location',
   industry: 'industry',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  exportedAt: 'exportedAt',
+  exportId: 'exportId'
 } as const
 
 export type SavedLeadScalarFieldEnum = (typeof SavedLeadScalarFieldEnum)[keyof typeof SavedLeadScalarFieldEnum]
+
+
+export const LeadExportScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mode: 'mode',
+  requestId: 'requestId',
+  count: 'count',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadExportScalarFieldEnum = (typeof LeadExportScalarFieldEnum)[keyof typeof LeadExportScalarFieldEnum]
 
 
 export const WebsiteAuditScalarFieldEnum = {
@@ -3393,6 +3482,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   leadSearch?: Prisma.LeadSearchOmit
   savedLead?: Prisma.SavedLeadOmit
+  leadExport?: Prisma.LeadExportOmit
   websiteAudit?: Prisma.WebsiteAuditOmit
   pdfReportDesign?: Prisma.PdfReportDesignOmit
   pdfReportTemplate?: Prisma.PdfReportTemplateOmit

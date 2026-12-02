@@ -66,6 +66,7 @@ export const ModelName = {
   User: 'User',
   LeadSearch: 'LeadSearch',
   SavedLead: 'SavedLead',
+  LeadExport: 'LeadExport',
   WebsiteAudit: 'WebsiteAudit',
   PdfReportDesign: 'PdfReportDesign',
   PdfReportTemplate: 'PdfReportTemplate',
@@ -309,10 +310,24 @@ export const SavedLeadScalarFieldEnum = {
   sourceSearchId: 'sourceSearchId',
   location: 'location',
   industry: 'industry',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  exportedAt: 'exportedAt',
+  exportId: 'exportId'
 } as const
 
 export type SavedLeadScalarFieldEnum = (typeof SavedLeadScalarFieldEnum)[keyof typeof SavedLeadScalarFieldEnum]
+
+
+export const LeadExportScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mode: 'mode',
+  requestId: 'requestId',
+  count: 'count',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadExportScalarFieldEnum = (typeof LeadExportScalarFieldEnum)[keyof typeof LeadExportScalarFieldEnum]
 
 
 export const WebsiteAuditScalarFieldEnum = {

@@ -302,6 +302,7 @@ export type UserWhereInput = {
   sessions?: Prisma.SessionListRelationFilter
   leadSearches?: Prisma.LeadSearchListRelationFilter
   savedLeads?: Prisma.SavedLeadListRelationFilter
+  leadExports?: Prisma.LeadExportListRelationFilter
   websiteAudits?: Prisma.WebsiteAuditListRelationFilter
   pdfReportDesign?: Prisma.XOR<Prisma.PdfReportDesignNullableScalarRelationFilter, Prisma.PdfReportDesignWhereInput> | null
   pdfReportTemplates?: Prisma.PdfReportTemplateListRelationFilter
@@ -343,6 +344,7 @@ export type UserOrderByWithRelationInput = {
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   leadSearches?: Prisma.LeadSearchOrderByRelationAggregateInput
   savedLeads?: Prisma.SavedLeadOrderByRelationAggregateInput
+  leadExports?: Prisma.LeadExportOrderByRelationAggregateInput
   websiteAudits?: Prisma.WebsiteAuditOrderByRelationAggregateInput
   pdfReportDesign?: Prisma.PdfReportDesignOrderByWithRelationInput
   pdfReportTemplates?: Prisma.PdfReportTemplateOrderByRelationAggregateInput
@@ -387,6 +389,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sessions?: Prisma.SessionListRelationFilter
   leadSearches?: Prisma.LeadSearchListRelationFilter
   savedLeads?: Prisma.SavedLeadListRelationFilter
+  leadExports?: Prisma.LeadExportListRelationFilter
   websiteAudits?: Prisma.WebsiteAuditListRelationFilter
   pdfReportDesign?: Prisma.XOR<Prisma.PdfReportDesignNullableScalarRelationFilter, Prisma.PdfReportDesignWhereInput> | null
   pdfReportTemplates?: Prisma.PdfReportTemplateListRelationFilter
@@ -468,6 +471,7 @@ export type UserCreateInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -509,6 +513,7 @@ export type UserUncheckedCreateInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -550,6 +555,7 @@ export type UserUpdateInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -591,6 +597,7 @@ export type UserUncheckedUpdateInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -874,6 +881,20 @@ export type UserUpdateOneRequiredWithoutSavedLeadsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSavedLeadsInput, Prisma.UserUpdateWithoutSavedLeadsInput>, Prisma.UserUncheckedUpdateWithoutSavedLeadsInput>
 }
 
+export type UserCreateNestedOneWithoutLeadExportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeadExportsInput, Prisma.UserUncheckedCreateWithoutLeadExportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeadExportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLeadExportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeadExportsInput, Prisma.UserUncheckedCreateWithoutLeadExportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeadExportsInput
+  upsert?: Prisma.UserUpsertWithoutLeadExportsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeadExportsInput, Prisma.UserUpdateWithoutLeadExportsInput>, Prisma.UserUncheckedUpdateWithoutLeadExportsInput>
+}
+
 export type UserCreateNestedOneWithoutWebsiteAuditsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutWebsiteAuditsInput, Prisma.UserUncheckedCreateWithoutWebsiteAuditsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutWebsiteAuditsInput
@@ -1105,6 +1126,7 @@ export type UserCreateWithoutAssignmentsCreatedInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -1145,6 +1167,7 @@ export type UserUncheckedCreateWithoutAssignmentsCreatedInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -1190,6 +1213,7 @@ export type UserCreateWithoutAssignmentsAsInternInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -1230,6 +1254,7 @@ export type UserUncheckedCreateWithoutAssignmentsAsInternInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -1286,6 +1311,7 @@ export type UserUpdateWithoutAssignmentsCreatedInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -1326,6 +1352,7 @@ export type UserUncheckedUpdateWithoutAssignmentsCreatedInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -1377,6 +1404,7 @@ export type UserUpdateWithoutAssignmentsAsInternInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -1417,6 +1445,7 @@ export type UserUncheckedUpdateWithoutAssignmentsAsInternInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -1457,6 +1486,7 @@ export type UserCreateWithoutReflectionsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -1497,6 +1527,7 @@ export type UserUncheckedCreateWithoutReflectionsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -1553,6 +1584,7 @@ export type UserUpdateWithoutReflectionsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -1593,6 +1625,7 @@ export type UserUncheckedUpdateWithoutReflectionsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -1633,6 +1666,7 @@ export type UserCreateWithoutFeedbackAuthoredInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -1673,6 +1707,7 @@ export type UserUncheckedCreateWithoutFeedbackAuthoredInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -1729,6 +1764,7 @@ export type UserUpdateWithoutFeedbackAuthoredInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -1769,6 +1805,7 @@ export type UserUncheckedUpdateWithoutFeedbackAuthoredInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -1809,6 +1846,7 @@ export type UserCreateWithoutDiscussionNoteInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -1849,6 +1887,7 @@ export type UserUncheckedCreateWithoutDiscussionNoteInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -1905,6 +1944,7 @@ export type UserUpdateWithoutDiscussionNoteInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -1945,6 +1985,7 @@ export type UserUncheckedUpdateWithoutDiscussionNoteInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -1985,6 +2026,7 @@ export type UserCreateWithoutResourcesAddedInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -2025,6 +2067,7 @@ export type UserUncheckedCreateWithoutResourcesAddedInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -2081,6 +2124,7 @@ export type UserUpdateWithoutResourcesAddedInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -2121,6 +2165,7 @@ export type UserUncheckedUpdateWithoutResourcesAddedInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -2161,6 +2206,7 @@ export type UserCreateWithoutIdeasInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -2201,6 +2247,7 @@ export type UserUncheckedCreateWithoutIdeasInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -2257,6 +2304,7 @@ export type UserUpdateWithoutIdeasInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -2297,6 +2345,7 @@ export type UserUncheckedUpdateWithoutIdeasInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -2337,6 +2386,7 @@ export type UserCreateWithoutIdeaNotesInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -2377,6 +2427,7 @@ export type UserUncheckedCreateWithoutIdeaNotesInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -2433,6 +2484,7 @@ export type UserUpdateWithoutIdeaNotesInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -2473,6 +2525,7 @@ export type UserUncheckedUpdateWithoutIdeaNotesInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -2513,6 +2566,7 @@ export type UserCreateWithoutDailyPlansInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -2553,6 +2607,7 @@ export type UserUncheckedCreateWithoutDailyPlansInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -2609,6 +2664,7 @@ export type UserUpdateWithoutDailyPlansInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -2649,6 +2705,7 @@ export type UserUncheckedUpdateWithoutDailyPlansInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -2689,6 +2746,7 @@ export type UserCreateWithoutLeadSearchesInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -2729,6 +2787,7 @@ export type UserUncheckedCreateWithoutLeadSearchesInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -2785,6 +2844,7 @@ export type UserUpdateWithoutLeadSearchesInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -2825,6 +2885,7 @@ export type UserUncheckedUpdateWithoutLeadSearchesInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -2865,6 +2926,7 @@ export type UserCreateWithoutSavedLeadsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -2905,6 +2967,7 @@ export type UserUncheckedCreateWithoutSavedLeadsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -2961,6 +3024,7 @@ export type UserUpdateWithoutSavedLeadsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -3001,6 +3065,187 @@ export type UserUncheckedUpdateWithoutSavedLeadsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
+  websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
+  pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
+  pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLeadExportsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  locale?: string
+  secureLoginVersion?: number
+  dailyPlans?: Prisma.DailyPlanCreateNestedManyWithoutUserInput
+  resourcesAdded?: Prisma.DepartmentResourceCreateNestedManyWithoutCreatedByInput
+  discussionNote?: Prisma.DiscussionNoteCreateNestedOneWithoutUserInput
+  ideas?: Prisma.IdeaCreateNestedManyWithoutAuthorInput
+  ideaNotes?: Prisma.IdeaNoteCreateNestedManyWithoutAuthorInput
+  feedbackAuthored?: Prisma.MentorFeedbackCreateNestedManyWithoutAuthorInput
+  reflections?: Prisma.ReflectionCreateNestedManyWithoutInternInput
+  assignmentsCreated?: Prisma.WeeklyAssignmentCreateNestedManyWithoutCreatedByInput
+  assignmentsAsIntern?: Prisma.WeeklyAssignmentCreateNestedManyWithoutInternInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutRecipientInput
+  directChatsFirst?: Prisma.DirectConversationCreateNestedManyWithoutFirstUserInput
+  directChatsSecond?: Prisma.DirectConversationCreateNestedManyWithoutSecondUserInput
+  chatMemberships?: Prisma.ChatMembershipCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  groupMemberships?: Prisma.GroupMembershipCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageCreateNestedManyWithoutSenderInput
+  chatEncryptionKey?: Prisma.ChatEncryptionKeyCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
+  savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
+  pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
+  pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLeadExportsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  locale?: string
+  secureLoginVersion?: number
+  dailyPlans?: Prisma.DailyPlanUncheckedCreateNestedManyWithoutUserInput
+  resourcesAdded?: Prisma.DepartmentResourceUncheckedCreateNestedManyWithoutCreatedByInput
+  discussionNote?: Prisma.DiscussionNoteUncheckedCreateNestedOneWithoutUserInput
+  ideas?: Prisma.IdeaUncheckedCreateNestedManyWithoutAuthorInput
+  ideaNotes?: Prisma.IdeaNoteUncheckedCreateNestedManyWithoutAuthorInput
+  feedbackAuthored?: Prisma.MentorFeedbackUncheckedCreateNestedManyWithoutAuthorInput
+  reflections?: Prisma.ReflectionUncheckedCreateNestedManyWithoutInternInput
+  assignmentsCreated?: Prisma.WeeklyAssignmentUncheckedCreateNestedManyWithoutCreatedByInput
+  assignmentsAsIntern?: Prisma.WeeklyAssignmentUncheckedCreateNestedManyWithoutInternInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRecipientInput
+  directChatsFirst?: Prisma.DirectConversationUncheckedCreateNestedManyWithoutFirstUserInput
+  directChatsSecond?: Prisma.DirectConversationUncheckedCreateNestedManyWithoutSecondUserInput
+  chatMemberships?: Prisma.ChatMembershipUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedCreateNestedManyWithoutUserInput
+  groupMessages?: Prisma.GroupMessageUncheckedCreateNestedManyWithoutSenderInput
+  chatEncryptionKey?: Prisma.ChatEncryptionKeyUncheckedCreateNestedOneWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
+  savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
+  pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
+  pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLeadExportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeadExportsInput, Prisma.UserUncheckedCreateWithoutLeadExportsInput>
+}
+
+export type UserUpsertWithoutLeadExportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLeadExportsInput, Prisma.UserUncheckedUpdateWithoutLeadExportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeadExportsInput, Prisma.UserUncheckedCreateWithoutLeadExportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLeadExportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLeadExportsInput, Prisma.UserUncheckedUpdateWithoutLeadExportsInput>
+}
+
+export type UserUpdateWithoutLeadExportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  secureLoginVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  dailyPlans?: Prisma.DailyPlanUpdateManyWithoutUserNestedInput
+  resourcesAdded?: Prisma.DepartmentResourceUpdateManyWithoutCreatedByNestedInput
+  discussionNote?: Prisma.DiscussionNoteUpdateOneWithoutUserNestedInput
+  ideas?: Prisma.IdeaUpdateManyWithoutAuthorNestedInput
+  ideaNotes?: Prisma.IdeaNoteUpdateManyWithoutAuthorNestedInput
+  feedbackAuthored?: Prisma.MentorFeedbackUpdateManyWithoutAuthorNestedInput
+  reflections?: Prisma.ReflectionUpdateManyWithoutInternNestedInput
+  assignmentsCreated?: Prisma.WeeklyAssignmentUpdateManyWithoutCreatedByNestedInput
+  assignmentsAsIntern?: Prisma.WeeklyAssignmentUpdateManyWithoutInternNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutRecipientNestedInput
+  directChatsFirst?: Prisma.DirectConversationUpdateManyWithoutFirstUserNestedInput
+  directChatsSecond?: Prisma.DirectConversationUpdateManyWithoutSecondUserNestedInput
+  chatMemberships?: Prisma.ChatMembershipUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  groupMemberships?: Prisma.GroupMembershipUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUpdateManyWithoutSenderNestedInput
+  chatEncryptionKey?: Prisma.ChatEncryptionKeyUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
+  savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
+  pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
+  pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLeadExportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  secureLoginVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  dailyPlans?: Prisma.DailyPlanUncheckedUpdateManyWithoutUserNestedInput
+  resourcesAdded?: Prisma.DepartmentResourceUncheckedUpdateManyWithoutCreatedByNestedInput
+  discussionNote?: Prisma.DiscussionNoteUncheckedUpdateOneWithoutUserNestedInput
+  ideas?: Prisma.IdeaUncheckedUpdateManyWithoutAuthorNestedInput
+  ideaNotes?: Prisma.IdeaNoteUncheckedUpdateManyWithoutAuthorNestedInput
+  feedbackAuthored?: Prisma.MentorFeedbackUncheckedUpdateManyWithoutAuthorNestedInput
+  reflections?: Prisma.ReflectionUncheckedUpdateManyWithoutInternNestedInput
+  assignmentsCreated?: Prisma.WeeklyAssignmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignmentsAsIntern?: Prisma.WeeklyAssignmentUncheckedUpdateManyWithoutInternNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutRecipientNestedInput
+  directChatsFirst?: Prisma.DirectConversationUncheckedUpdateManyWithoutFirstUserNestedInput
+  directChatsSecond?: Prisma.DirectConversationUncheckedUpdateManyWithoutSecondUserNestedInput
+  chatMemberships?: Prisma.ChatMembershipUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  groupMemberships?: Prisma.GroupMembershipUncheckedUpdateManyWithoutUserNestedInput
+  groupMessages?: Prisma.GroupMessageUncheckedUpdateManyWithoutSenderNestedInput
+  chatEncryptionKey?: Prisma.ChatEncryptionKeyUncheckedUpdateOneWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
+  savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -3042,6 +3287,7 @@ export type UserCreateWithoutWebsiteAuditsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
 }
@@ -3082,6 +3328,7 @@ export type UserUncheckedCreateWithoutWebsiteAuditsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3138,6 +3385,7 @@ export type UserUpdateWithoutWebsiteAuditsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
 }
@@ -3178,6 +3426,7 @@ export type UserUncheckedUpdateWithoutWebsiteAuditsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3218,6 +3467,7 @@ export type UserCreateWithoutPdfReportDesignInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
 }
@@ -3258,6 +3508,7 @@ export type UserUncheckedCreateWithoutPdfReportDesignInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3314,6 +3565,7 @@ export type UserUpdateWithoutPdfReportDesignInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
 }
@@ -3354,6 +3606,7 @@ export type UserUncheckedUpdateWithoutPdfReportDesignInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3394,6 +3647,7 @@ export type UserCreateWithoutPdfReportTemplatesInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
 }
@@ -3434,6 +3688,7 @@ export type UserUncheckedCreateWithoutPdfReportTemplatesInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
 }
@@ -3490,6 +3745,7 @@ export type UserUpdateWithoutPdfReportTemplatesInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
 }
@@ -3530,6 +3786,7 @@ export type UserUncheckedUpdateWithoutPdfReportTemplatesInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -3569,6 +3826,7 @@ export type UserCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -3609,6 +3867,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -3665,6 +3924,7 @@ export type UserUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -3705,6 +3965,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -3745,6 +4006,7 @@ export type UserCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -3785,6 +4047,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -3841,6 +4104,7 @@ export type UserUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -3881,6 +4145,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -3921,6 +4186,7 @@ export type UserCreateWithoutDirectChatsFirstInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -3961,6 +4227,7 @@ export type UserUncheckedCreateWithoutDirectChatsFirstInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -4006,6 +4273,7 @@ export type UserCreateWithoutDirectChatsSecondInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -4046,6 +4314,7 @@ export type UserUncheckedCreateWithoutDirectChatsSecondInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -4102,6 +4371,7 @@ export type UserUpdateWithoutDirectChatsFirstInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -4142,6 +4412,7 @@ export type UserUncheckedUpdateWithoutDirectChatsFirstInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -4193,6 +4464,7 @@ export type UserUpdateWithoutDirectChatsSecondInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -4233,6 +4505,7 @@ export type UserUncheckedUpdateWithoutDirectChatsSecondInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -4273,6 +4546,7 @@ export type UserCreateWithoutChatMembershipsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -4313,6 +4587,7 @@ export type UserUncheckedCreateWithoutChatMembershipsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -4369,6 +4644,7 @@ export type UserUpdateWithoutChatMembershipsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -4409,6 +4685,7 @@ export type UserUncheckedUpdateWithoutChatMembershipsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -4449,6 +4726,7 @@ export type UserCreateWithoutChatMessagesInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -4489,6 +4767,7 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -4545,6 +4824,7 @@ export type UserUpdateWithoutChatMessagesInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -4585,6 +4865,7 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -4625,6 +4906,7 @@ export type UserCreateWithoutFriendshipsSentInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -4665,6 +4947,7 @@ export type UserUncheckedCreateWithoutFriendshipsSentInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -4710,6 +4993,7 @@ export type UserCreateWithoutFriendshipsReceivedInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -4750,6 +5034,7 @@ export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -4806,6 +5091,7 @@ export type UserUpdateWithoutFriendshipsSentInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -4846,6 +5132,7 @@ export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -4897,6 +5184,7 @@ export type UserUpdateWithoutFriendshipsReceivedInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -4937,6 +5225,7 @@ export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -4977,6 +5266,7 @@ export type UserCreateWithoutChatEncryptionKeyInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -5017,6 +5307,7 @@ export type UserUncheckedCreateWithoutChatEncryptionKeyInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -5073,6 +5364,7 @@ export type UserUpdateWithoutChatEncryptionKeyInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -5113,6 +5405,7 @@ export type UserUncheckedUpdateWithoutChatEncryptionKeyInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -5153,6 +5446,7 @@ export type UserCreateWithoutGroupMembershipsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -5193,6 +5487,7 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -5249,6 +5544,7 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -5289,6 +5585,7 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -5329,6 +5626,7 @@ export type UserCreateWithoutGroupMessagesInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateCreateNestedManyWithoutUserInput
@@ -5369,6 +5667,7 @@ export type UserUncheckedCreateWithoutGroupMessagesInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   leadSearches?: Prisma.LeadSearchUncheckedCreateNestedManyWithoutUserInput
   savedLeads?: Prisma.SavedLeadUncheckedCreateNestedManyWithoutUserInput
+  leadExports?: Prisma.LeadExportUncheckedCreateNestedManyWithoutUserInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedCreateNestedManyWithoutUserInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedCreateNestedOneWithoutUserInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedCreateNestedManyWithoutUserInput
@@ -5425,6 +5724,7 @@ export type UserUpdateWithoutGroupMessagesInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUpdateManyWithoutUserNestedInput
@@ -5465,6 +5765,7 @@ export type UserUncheckedUpdateWithoutGroupMessagesInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   leadSearches?: Prisma.LeadSearchUncheckedUpdateManyWithoutUserNestedInput
   savedLeads?: Prisma.SavedLeadUncheckedUpdateManyWithoutUserNestedInput
+  leadExports?: Prisma.LeadExportUncheckedUpdateManyWithoutUserNestedInput
   websiteAudits?: Prisma.WebsiteAuditUncheckedUpdateManyWithoutUserNestedInput
   pdfReportDesign?: Prisma.PdfReportDesignUncheckedUpdateOneWithoutUserNestedInput
   pdfReportTemplates?: Prisma.PdfReportTemplateUncheckedUpdateManyWithoutUserNestedInput
@@ -5496,6 +5797,7 @@ export type UserCountOutputType = {
   sessions: number
   leadSearches: number
   savedLeads: number
+  leadExports: number
   websiteAudits: number
   pdfReportTemplates: number
 }
@@ -5521,6 +5823,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   leadSearches?: boolean | UserCountOutputTypeCountLeadSearchesArgs
   savedLeads?: boolean | UserCountOutputTypeCountSavedLeadsArgs
+  leadExports?: boolean | UserCountOutputTypeCountLeadExportsArgs
   websiteAudits?: boolean | UserCountOutputTypeCountWebsiteAuditsArgs
   pdfReportTemplates?: boolean | UserCountOutputTypeCountPdfReportTemplatesArgs
 }
@@ -5678,6 +5981,13 @@ export type UserCountOutputTypeCountSavedLeadsArgs<ExtArgs extends runtime.Types
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountLeadExportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeadExportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountWebsiteAuditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WebsiteAuditWhereInput
 }
@@ -5726,6 +6036,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   leadSearches?: boolean | Prisma.User$leadSearchesArgs<ExtArgs>
   savedLeads?: boolean | Prisma.User$savedLeadsArgs<ExtArgs>
+  leadExports?: boolean | Prisma.User$leadExportsArgs<ExtArgs>
   websiteAudits?: boolean | Prisma.User$websiteAuditsArgs<ExtArgs>
   pdfReportDesign?: boolean | Prisma.User$pdfReportDesignArgs<ExtArgs>
   pdfReportTemplates?: boolean | Prisma.User$pdfReportTemplatesArgs<ExtArgs>
@@ -5804,6 +6115,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   leadSearches?: boolean | Prisma.User$leadSearchesArgs<ExtArgs>
   savedLeads?: boolean | Prisma.User$savedLeadsArgs<ExtArgs>
+  leadExports?: boolean | Prisma.User$leadExportsArgs<ExtArgs>
   websiteAudits?: boolean | Prisma.User$websiteAuditsArgs<ExtArgs>
   pdfReportDesign?: boolean | Prisma.User$pdfReportDesignArgs<ExtArgs>
   pdfReportTemplates?: boolean | Prisma.User$pdfReportTemplatesArgs<ExtArgs>
@@ -5837,6 +6149,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     leadSearches: Prisma.$LeadSearchPayload<ExtArgs>[]
     savedLeads: Prisma.$SavedLeadPayload<ExtArgs>[]
+    leadExports: Prisma.$LeadExportPayload<ExtArgs>[]
     websiteAudits: Prisma.$WebsiteAuditPayload<ExtArgs>[]
     pdfReportDesign: Prisma.$PdfReportDesignPayload<ExtArgs> | null
     pdfReportTemplates: Prisma.$PdfReportTemplatePayload<ExtArgs>[]
@@ -6271,6 +6584,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leadSearches<T extends Prisma.User$leadSearchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leadSearchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadSearchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   savedLeads<T extends Prisma.User$savedLeadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$savedLeadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedLeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  leadExports<T extends Prisma.User$leadExportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leadExportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadExportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   websiteAudits<T extends Prisma.User$websiteAuditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$websiteAuditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WebsiteAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pdfReportDesign<T extends Prisma.User$pdfReportDesignArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pdfReportDesignArgs<ExtArgs>>): Prisma.Prisma__PdfReportDesignClient<runtime.Types.Result.GetResult<Prisma.$PdfReportDesignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   pdfReportTemplates<T extends Prisma.User$pdfReportTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pdfReportTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PdfReportTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7224,6 +7538,30 @@ export type User$savedLeadsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.SavedLeadScalarFieldEnum | Prisma.SavedLeadScalarFieldEnum[]
+}
+
+/**
+ * User.leadExports
+ */
+export type User$leadExportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeadExport
+   */
+  select?: Prisma.LeadExportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeadExport
+   */
+  omit?: Prisma.LeadExportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeadExportInclude<ExtArgs> | null
+  where?: Prisma.LeadExportWhereInput
+  orderBy?: Prisma.LeadExportOrderByWithRelationInput | Prisma.LeadExportOrderByWithRelationInput[]
+  cursor?: Prisma.LeadExportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeadExportScalarFieldEnum | Prisma.LeadExportScalarFieldEnum[]
 }
 
 /**
