@@ -11,7 +11,7 @@ const batchKey = (audit: AuditSummary) =>
 const timestamp = (value: string | null) => (value ? Date.parse(value) : NaN);
 
 export type AuditPotential = WebsiteNeed;
-export function auditPotential(audit: Pick<AuditSummary, "status" | "qualityScore">): AuditPotential { return websiteNeed(audit).need; }
+export function auditPotential(audit: Pick<AuditSummary, "status" | "qualityScore" | "notMobileFriendly">): AuditPotential { return websiteNeed(audit).need; }
 
 export function getAuditProgress(
   audits: readonly AuditSummary[],

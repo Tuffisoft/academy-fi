@@ -34,7 +34,7 @@ export const GOOGLE_MAX_RESULTS = MAX_AREA_SEARCH_CANDIDATES;
 export const GOOGLE_MAX_RADIUS_KM = 50;
 const ENDPOINT = "https://places.googleapis.com/v1/places:searchText";
 const RESULT_FIELDS =
-  "places.id,places.displayName,places.formattedAddress,places.location,places.websiteUri,places.nationalPhoneNumber,places.googleMapsUri,places.attributions,places.businessStatus,places.primaryType,places.primaryTypeDisplayName,places.rating,nextPageToken";
+  "places.id,places.displayName,places.formattedAddress,places.location,places.websiteUri,places.nationalPhoneNumber,places.googleMapsUri,places.attributions,places.businessStatus,places.primaryType,places.primaryTypeDisplayName,places.rating,places.userRatingCount,nextPageToken";
 type Fetcher = (url: string, init: RequestInit) => Promise<Response>;
 export type SearchCheckpoint = {
   center: Point;
@@ -386,7 +386,7 @@ export async function loadGooglePlaceDetails(
   let partialError: PlacesErrorCode | null = null;
   let processedCount = 0;
   const fields =
-    "id,displayName,formattedAddress,websiteUri,nationalPhoneNumber,googleMapsUri,attributions,businessStatus,primaryType,primaryTypeDisplayName,rating";
+    "id,displayName,formattedAddress,websiteUri,nationalPhoneNumber,googleMapsUri,attributions,businessStatus,primaryType,primaryTypeDisplayName,rating,userRatingCount";
   // Batches of three, at most ten explicitly requested Places Details calls.
   for (let offset = 0; offset < Math.min(ids.length, 10); offset += 3) {
     const batch = await Promise.all(

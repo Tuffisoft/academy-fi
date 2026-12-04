@@ -57,9 +57,11 @@ export function WebsiteAuditHighlights({ report }: { report: WebsiteReport }) {
   const t = useTranslations("leadResearch");
   const issues = [...new Map([...report.mobile.issues, ...report.desktop.issues].map(issue => [issue.id, issue])).values()].slice(0, 3);
   const findings = report.visual?.status === "completed" ? report.visual.findings?.slice(0, 2) ?? [] : [];
+  const signals = report.mobile.signals ?? [];
   return <section className="rounded-xl border p-4" aria-label={t("leadQuickFindings")}>
     <h2 className="mb-3 text-sm font-semibold">{t("leadQuickFindings")}</h2>
-    {issues.length || findings.length ? <ul className="space-y-2 text-sm">
+    {signals.length || issues.length || findings.length ? <ul className="space-y-2 text-sm">
+      {signals.map(signal => <li key={signal.id} className="border-l-2 border-red-500 pl-3 font-medium">{t(`websiteSignals.${signal.id}`)}{signal.value && <span className="ml-2 font-normal text-muted-foreground">{signal.value}</span>}</li>)}
       {issues.map(issue => <li key={issue.id} className="border-l-2 border-amber-500 pl-3">{t.has(`auditSimpleIssues.${issue.id}`) ? t(`auditSimpleIssues.${issue.id}`) : issue.title}</li>)}
       {findings.map((finding, index) => <li key={index} className="border-l-2 border-amber-500 pl-3"><p>{finding.observation}</p><p className="text-xs text-muted-foreground">{finding.recommendation}</p></li>)}
     </ul> : <p className="text-sm text-muted-foreground">{t("leadNoQuickFindings")}</p>}

@@ -251,6 +251,15 @@
       "UNKNOWN": "Betriebsstatus unbekannt"
     },
     "googleStarsValue": "{value} / 5 Google-Sterne",
+    "googleReviewCount": "{count, plural, one {# Google-Bewertung} other {# Google-Bewertungen}}",
+    "sharedWebsite": "Filiale · {count} Standorte mit dieser Website",
+    "sharedWebsiteHelp": "Mehrere Treffer dieser Suche nutzen dieselbe Website. Meist eine Kette mit zentralem Marketing statt eines Inhabers vor Ort.",
+    "websiteSignals": {
+      "notMobileFriendly": "Nicht für Smartphones ausgelegt: Handys zeigen eine verkleinerte Desktop-Seite",
+      "outdatedLibrary": "Veraltete Technik",
+      "heavyPage": "Sehr große Startseite (lange Ladezeit im Mobilfunk)",
+      "noHttps": "Keine sichere Verbindung (HTTPS)"
+    },
     "googleStarsUnknown": "Keine Google-Sterne verfügbar",
     "allBusinessStatuses": "Alle Betriebsstatus",
     "minimumGoogleStars": "Mindeststerne für brauchbare Leads",
@@ -268,7 +277,8 @@
       "default": "Website-Potenzial",
       "status": "Betriebsstatus: aktive zuerst",
       "starsHigh": "Google-Sterne: höchste zuerst",
-      "starsLow": "Google-Sterne: niedrigste zuerst"
+      "starsLow": "Google-Sterne: niedrigste zuerst",
+      "reviewsHigh": "Google-Bewertungen: meiste zuerst"
     },
     "csvTransfer": "An Studio Fi übertragen",
     "csvDescription": "Neue Leads als CSV per E-Mail an Studio Fi übertragen oder herunterladen. Übertragene Leads werden markiert und beim nächsten Mal nicht erneut gesendet. Noch fehlende Firmendaten werden beim Export geladen.",
@@ -558,7 +568,8 @@
       "cancelled": "Prüfung abgebrochen",
       "legacyLowRating": "Frühere Prüfung wegen Sternen übersprungen",
       "inactive": "Betrieb derzeit nicht prüfbar",
-      "incomplete": "Keine gültige Gesamtbewertung"
+      "incomplete": "Keine gültige Gesamtbewertung",
+      "notMobileFriendly": "Nicht für Smartphones ausgelegt"
     },
     "contactPriorities": {
       "first": "Zuerst kontaktieren",

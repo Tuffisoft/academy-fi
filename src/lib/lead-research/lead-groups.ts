@@ -4,7 +4,7 @@ import { NEED_GROUPS, websiteNeed, compareWebsiteNeed, type WebsiteNeed } from "
 
 export const LEAD_GROUPS = NEED_GROUPS;
 export type LeadGroup = WebsiteNeed;
-type GroupAudit = Pick<AuditSummary, "status" | "qualityScore">;
+type GroupAudit = Pick<AuditSummary, "status" | "qualityScore" | "notMobileFriendly">;
 export function leadGroup(audit?: GroupAudit): LeadGroup { return websiteNeed(audit).need; }
 export function websiteOpportunityScore(audit?: GroupAudit): number | null {
   return audit?.status === "COMPLETED" ? validScore(audit.qualityScore) : null;
