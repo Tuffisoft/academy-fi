@@ -14,15 +14,16 @@ export async function getWebsiteAudits(): Promise<AuditSummary[]> {
   const rows = await prisma.websiteAudit.findMany({ where: leadSearchScope(user), select: { id: true, userId: true, placeId: true, status: true, qualityScore: true, checkedAt: true, errorCode: true, runToken: true, batchId: true, startedAt: true, updatedAt: true } });
   const ids = rows.filter(row => row.status === "COMPLETED").map(row => row.id);
   // Poll only the five scores, rather than transferring full reports on every poll.
-  const scores = ids.length ? await prisma.$queryRaw<{ id: string; parts: QualityParts }[]>(Prisma.sql`
-    SELECT id, jsonb_build_object(
+  const scores = ids.length ? await prisma.$queryRaw<{ id: string; parts: QualityParts; notMobileFriendly: boolean | null }[]>(Prisma.sql`
+    SELECT id, jsonb_path_exists(report, '$.mobile.checks[*] ? (@.id == "viewport" && @.passed == false)') AS "notMobileFriendly", jsonb_build_object(
       'performance', report #> '{mobile,performance}', 'seo', report #> '{mobile,seo}',
       'accessibility', report #> '{mobile,accessibility}', 'bestPractices', report #> '{mobile,bestPractices}',
       'design', CASE WHEN report #>> '{visual,status}' = 'completed' THEN report #> '{visual,score}' ELSE NULL END
     ) AS parts FROM "WebsiteAudit" WHERE id IN (${Prisma.join(ids)})`) : [];
   const byId = new Map(scores.map(row => [row.id, Object.fromEntries(Object.entries(row.parts).map(([key, value]) => [key, validScore(value)])) as QualityParts]));
+  const notMobile = new Set(scores.filter(row => row.notMobileFriendly === true).map(row => row.id));
   return rows.map(({ checkedAt, runToken, batchId, startedAt, updatedAt, ...row }) => {
     const parts = byId.get(row.id);
-    return { ...row, qualityScore: parts ? calculateQuality(parts) : null, ...(parts ? { parts } : {}), batchId: batchId ?? runToken, checkedAt: checkedAt?.toISOString() ?? null, startedAt: startedAt?.toISOString() ?? null, updatedAt: updatedAt.toISOString() };
+    return { ...row, qualityScore: parts ? calculateQuality(parts) : null, ...(parts ? { parts } : {}), ...(notMobile.has(row.id) ? { notMobileFriendly: true } : {}), batchId: batchId ?? runToken, checkedAt: checkedAt?.toISOString() ?? null, startedAt: startedAt?.toISOString() ?? null, updatedAt: updatedAt.toISOString() };
   });
 }

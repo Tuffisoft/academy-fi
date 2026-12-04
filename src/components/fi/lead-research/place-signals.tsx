@@ -21,7 +21,7 @@ export function PlaceSignalControls({ status, minimumStars, sort, onChange }: {
       {[1, 2, 3, 4, 4.5, 5].map(value => <option key={value} value={value}>{t("minimumGoogleStarsValue", { value })}</option>)}
     </select></label>
     <label className="flex flex-col gap-1 text-xs text-muted-foreground">{t("leadSignalSort")}<select className={style} value={sort} onChange={event => onChange({ status, minimumStars, sort: event.target.value as PlaceSort })}>
-      {(["default", "status", "starsHigh", "starsLow"] as const).map(value => <option key={value} value={value}>{t(`leadSignalSortOptions.${value}`)}</option>)}
+      {(["default", "status", "starsHigh", "starsLow", "reviewsHigh"] as const).map(value => <option key={value} value={value}>{t(`leadSignalSortOptions.${value}`)}</option>)}
     </select></label>
   </div>;
 }
@@ -39,7 +39,7 @@ export function PlaceGoogleRating({ place }: { place: PlaceSignals }) {
   const t = useTranslations("leadResearch");
   const format = useFormatter();
   const value = place.rating != null ? format.number(place.rating, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : null;
-  return value !== null ? <span className="inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums" aria-label={t("googleStarsValue", { value })}><Star className="size-4 shrink-0 fill-amber-500 text-amber-600 dark:fill-amber-300 dark:text-amber-300" aria-hidden="true" /><span className="font-medium">{value}<span className="font-normal text-muted-foreground"> / 5</span></span></span> : <span className="inline-flex items-center text-muted-foreground" title={t("googleStarsUnknown")}><Star className="size-4" aria-hidden="true" /><span className="sr-only">{t("googleStarsUnknown")}</span></span>;
+  return value !== null ? <span className="inline-flex items-center gap-1.5 whitespace-nowrap tabular-nums" aria-label={t("googleStarsValue", { value })}><Star className="size-4 shrink-0 fill-amber-500 text-amber-600 dark:fill-amber-300 dark:text-amber-300" aria-hidden="true" /><span className="font-medium">{value}<span className="font-normal text-muted-foreground"> / 5</span></span>{place.reviewCount != null && <span className="text-muted-foreground" title={t("googleReviewCount", { count: place.reviewCount })}>({format.number(place.reviewCount)})</span>}</span> : <span className="inline-flex items-center text-muted-foreground" title={t("googleStarsUnknown")}><Star className="size-4" aria-hidden="true" /><span className="sr-only">{t("googleStarsUnknown")}</span></span>;
 }
 
 export function PlaceSignalsSummary({ place, minimumStars = DEFAULT_MINIMUM_GOOGLE_STARS }: { place: PlaceSignals; minimumStars?: number }) {

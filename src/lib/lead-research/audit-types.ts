@@ -6,6 +6,8 @@ export type AuditSummary = {
   status: string;
   qualityScore: number | null;
   parts?: QualityParts;
+  /** The mobile report failed the viewport check: phones get a shrunken desktop page. */
+  notMobileFriendly?: boolean;
   checkedAt: string | null;
   errorCode: string | null;
   batchId: string;

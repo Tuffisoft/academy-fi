@@ -251,6 +251,15 @@
       "UNKNOWN": "Business status unknown"
     },
     "googleStarsValue": "{value} / 5 Google stars",
+    "googleReviewCount": "{count, plural, one {# Google review} other {# Google reviews}}",
+    "sharedWebsite": "Branch · {count} locations share this website",
+    "sharedWebsiteHelp": "Several results of this search use the same website. Usually a chain with central marketing rather than a local owner.",
+    "websiteSignals": {
+      "notMobileFriendly": "Not built for phones: mobiles show a shrunken desktop page",
+      "outdatedLibrary": "Outdated technology",
+      "heavyPage": "Very large homepage (slow on mobile data)",
+      "noHttps": "No secure connection (HTTPS)"
+    },
     "googleStarsUnknown": "No Google rating available",
     "allBusinessStatuses": "All business statuses",
     "minimumGoogleStars": "Minimum stars for usable leads",
@@ -268,7 +277,8 @@
       "default": "Website opportunity",
       "status": "Business status: operational first",
       "starsHigh": "Google stars: highest first",
-      "starsLow": "Google stars: lowest first"
+      "starsLow": "Google stars: lowest first",
+      "reviewsHigh": "Google reviews: most first"
     },
     "csvTransfer": "Transfer to Studio Fi",
     "csvDescription": "Email new leads to Studio Fi as CSV or download the file. Transferred leads are marked and not sent again next time. Missing business details are loaded during export.",
@@ -558,7 +568,8 @@
       "cancelled": "Assessment cancelled",
       "legacyLowRating": "Previously skipped due to Google rating",
       "inactive": "Business currently not assessed",
-      "incomplete": "No valid overall score"
+      "incomplete": "No valid overall score",
+      "notMobileFriendly": "Not built for phones"
     },
     "contactPriorities": {
       "first": "Contact first",

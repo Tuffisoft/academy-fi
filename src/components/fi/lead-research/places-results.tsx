@@ -36,6 +36,7 @@ import { LeadGroupHeading } from "./lead-group-heading";
 import { LeadPotential } from "./lead-potential";
 import { LeadColumnLabel, LeadListTable, LeadWebsiteLink } from "./lead-list-table";
 import { PlaceBusinessStatus, PlaceGoogleRating } from "./place-signals";
+import { sharedWebsiteCounts, websiteHost } from "@/lib/lead-research/place-signals";
 
 export type LivePlacesResult = Awaited<ReturnType<typeof searchGooglePlaces>>;
 
@@ -99,6 +100,7 @@ export function PlacesResults({
   );
   const offset = currentPage * 10;
   const rows = shortlistRows.slice(offset, offset + 10);
+  const branches = sharedWebsiteCounts(result?.results ?? []);
   const savedByPlace = new Map(
     savedLeads
       .filter((lead) => lead.userId === userId)
@@ -194,7 +196,14 @@ export function PlacesResults({
                   <TableCell>{place.category ?? (context?.industry && !isAreaSearch(context.industry) ? context.industry : t("notProvided"))}</TableCell>
                   <TableCell>
                     {place.website ? (
-                      <LeadWebsiteLink website={place.website} />
+                      <>
+                        <LeadWebsiteLink website={place.website} />
+                        {branches.has(websiteHost(place.website) ?? "") && (
+                          <p className="mt-1 text-xs text-muted-foreground" title={t("sharedWebsiteHelp")}>
+                            {t("sharedWebsite", { count: branches.get(websiteHost(place.website)!)! })}
+                          </p>
+                        )}
+                      </>
                     ) : (
                       t("notProvided")
                     )}

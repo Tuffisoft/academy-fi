@@ -50,6 +50,13 @@ export type WebsiteReport = {
   mobile: DeviceReport;
   desktop: DeviceReport;
 };
+/**
+ * Sales-relevant findings a business owner understands at once. They come from
+ * the Lighthouse report that is fetched anyway: no extra request, no extra cost.
+ */
+export type WebsiteSignalId = "notMobileFriendly" | "outdatedLibrary" | "heavyPage" | "noHttps";
+export type WebsiteSignal = { id: WebsiteSignalId; value: string | null };
+export const HEAVY_PAGE_BYTES = 5 * 1024 * 1024;
 type DeviceReport = {
   performance: number | null;
   seo: number | null;
@@ -72,6 +79,8 @@ type DeviceReport = {
   }[];
   warnings: string[];
   lighthouseVersion: string | null;
+  /** Missing in reports made before signals existed. */
+  signals?: WebsiteSignal[];
 };
 type Obj = Record<string, unknown>;
 const object = (value: unknown): Obj =>
@@ -228,6 +237,7 @@ function parseDevice(data: unknown): {
         cls: metric("cumulative-layout-shift"),
       },
       checks,
+      signals: websiteSignals(audits, checks),
       issues,
       lighthouseVersion: text(lighthouse.lighthouseVersion, 40),
       warnings: Array.isArray(lighthouse.runWarnings)
@@ -239,6 +249,35 @@ function parseDevice(data: unknown): {
         : [],
     },
   };
+}
+
+// Majors below these are long out of support and a visible sign of an old site.
+const OUTDATED_LIBRARIES: Record<string, number> = { jquery: 3, angular: 2, angularjs: 2, bootstrap: 4, mootools: 2, prototype: 2 };
+
+export function websiteSignals(audits: Obj, checks: { id: string; passed: boolean | null }[]): WebsiteSignal[] {
+  const signals: WebsiteSignal[] = [];
+  if (checks.find((check) => check.id === "viewport")?.passed === false)
+    signals.push({ id: "notMobileFriendly", value: null });
+  if (checks.find((check) => check.id === "is-on-https")?.passed === false)
+    signals.push({ id: "noHttps", value: null });
+  const libraries = object(object(audits["js-libraries"]).details).items;
+  if (Array.isArray(libraries)) {
+    const outdated = libraries.flatMap((item) => {
+      const library = object(item);
+      const name = text(library.name, 60);
+      const version = text(library.version, 30);
+      const key = (text(library.npm, 60) ?? name ?? "").toLowerCase().replace(/[^a-z]/g, "");
+      const major = version ? Number.parseInt(version, 10) : Number.NaN;
+      return name && version && key in OUTDATED_LIBRARIES && Number.isFinite(major) && major < OUTDATED_LIBRARIES[key]
+        ? [`${name} ${version}`]
+        : [];
+    });
+    if (outdated.length) signals.push({ id: "outdatedLibrary", value: [...new Set(outdated)].slice(0, 3).join(", ") });
+  }
+  const bytes = finite(object(audits["total-byte-weight"]).numericValue);
+  if (bytes !== null && bytes >= HEAVY_PAGE_BYTES)
+    signals.push({ id: "heavyPage", value: `${(bytes / 1024 / 1024).toFixed(1)} MB` });
+  return signals;
 }
 
 type Fetcher = (url: string, init: RequestInit) => Promise<Response>;

@@ -4,7 +4,7 @@ import { validScore } from "./website-rating";
 
 export const NEED_GROUPS = ["highPotential", "openPotential", "mediumPotential", "lowPotential", "pendingPotential"] as const;
 export type WebsiteNeed = typeof NEED_GROUPS[number];
-export type AssessmentAudit = Pick<AuditSummary, "status" | "qualityScore">;
+export type AssessmentAudit = Pick<AuditSummary, "status" | "qualityScore" | "notMobileFriendly">;
 export type ContactPriority = "first" | "next" | "review" | "defer";
 
 export function websiteNeed(audit?: AssessmentAudit): { need: WebsiteNeed; reason: string } {
@@ -14,6 +14,9 @@ export function websiteNeed(audit?: AssessmentAudit): { need: WebsiteNeed; reaso
   }
   const score = validScore(audit.qualityScore);
   if (audit.status === "COMPLETED" && score !== null) {
+    // A site that is not built for phones is the clearest case for a new one,
+    // whatever its other scores: most visitors of a local business are on a phone.
+    if (audit.notMobileFriendly) return { need: "highPotential", reason: "notMobileFriendly" };
     return score < 60 ? { need: "highPotential", reason: "poorWebsite" }
       : score < 80 ? { need: "mediumPotential", reason: "averageWebsite" }
       : { need: "lowPotential", reason: "goodWebsite" };
